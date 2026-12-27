@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bchinonsoo</title>
+<meta name="description" content="bchinonsoo’s guide to running AI chat, images, video and coding on your own computer.">
+<style>
+:root{--bg:#eef1f6;--ink:#152047;--soft:#4a5578;--hot:#2b4cff;--line:#c3cbe0}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111a38;--ink:#eef1ff;--soft:#b4bddd;--hot:#8fa2ff;--line:#34406b}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:40rem;margin:auto;padding:3rem 1.25rem}
+h1{font-size:clamp(2.2rem,9vw,4rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 1rem}
+a{color:var(--hot)}
+details{border-top:2px solid var(--line);padding:1rem 0}
+summary{cursor:pointer;font-size:1.4rem;font-weight:700}
+p{color:var(--soft)}
+.follow{display:inline-block;margin-top:1.5rem;padding:.8rem 1.4rem;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700}
+input{display:block;box-sizing:border-box;width:100%;padding:.8rem;font:inherit}
+button.follow{border:0;font:inherit;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>Your computer can be your AI studio.</h1>
+<p>Free tools that run on your own machine. Pick what you want to make. Speed depends on your hardware, and you need internet to download them.</p>
+<section id="s1"><h2>Step 1 of 3: Share my post</h2>
+<p><a href="https://x.com/bchinonsoo" target="_blank" rel="noopener">Open @bchinonsoo on X</a>, tap Share on the post, copy the link and paste it here.</p>
+<label for="u">Post link</label><input id="u" type="url" placeholder="https://x.com/bchinonsoo/status/…">
+<button class="follow" id="b1">Continue</button><p id="e" role="alert"></p></section>
+<section id="s2" hidden><h2>Step 2 of 3: Follow me</h2>
+<p><a href="https://x.com/bchinonsoo" target="_blank" rel="noopener">Follow @bchinonsoo</a>, then come back.</p>
+<button class="follow" id="b2">Show the guide</button></section>
+<section id="s3" hidden><h2>Step 3 of 3: Your guide</h2>
+<details open><summary>Chat</summary><p>Install <a href="https://ollama.com">Ollama</a>, then download a model that fits your computer’s memory.</p></details>
+<details><summary>Images and video</summary><p><a href="https://www.comfy.org">ComfyUI</a> builds pictures and clips from connected blocks. Video works best with a strong graphics card.</p></details>
+<details><summary>Coding</summary><p>Add <a href="https://www.continue.dev">Continue</a> to your code editor and connect it to Ollama.</p></details>
+</section>
+<script>
+const $=i=>document.getElementById(i);
+const go=(a,b)=>{$(a).hidden=true;$(b).hidden=false};
+$('b1').onclick=()=>/^https:\/\/(www\.)?(x|twitter)\.com\/bchinonsoo\/status\/\d+/i.test($('u').value.trim())?go('s1','s2'):$('e').textContent='Paste the full link to a @bchinonsoo post.';
+$('b2').onclick=()=>go('s2','s3');
+</script>
+</main>
+</body>
+</html>
